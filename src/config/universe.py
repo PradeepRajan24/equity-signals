@@ -1,0 +1,126 @@
+"""
+NSE stock universe lists for data fetching and model training.
+
+Lists are organised by index membership (approximate — constituents change
+quarterly). Symbols use the plain NSE format without the .NS suffix.
+
+Available universes:
+  NIFTY_50   – 50 large-cap stocks (Nifty 50)
+  NIFTY_100  – 100 large-cap stocks (Nifty 50 + Nifty Next 50)
+  NIFTY_500  – ~450 liquid stocks across large/mid/small cap
+"""
+
+# ── Nifty 50 ──────────────────────────────────────────────────────────────────
+NIFTY_50: list[str] = [
+    "ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT", "AXISBANK",
+    "BAJAJ-AUTO", "BAJAJFINSV", "BAJFINANCE", "BHARTIARTL", "BPCL",
+    "BRITANNIA", "CIPLA", "COALINDIA", "DIVISLAB", "DRREDDY",
+    "EICHERMOT", "GRASIM", "HCLTECH", "HDFCBANK", "HDFCLIFE",
+    "HEROMOTOCO", "HINDALCO", "HINDUNILVR", "ICICIBANK", "INDUSINDBK",
+    "INFY", "ITC", "JSWSTEEL", "KOTAKBANK", "LT",
+    "M&M", "MARUTI", "NESTLEIND", "NTPC", "ONGC",
+    "POWERGRID", "RELIANCE", "SBIN", "SBILIFE", "SHREECEM",
+    "SUNPHARMA", "TATACONSUM", "TATAMOTORS", "TATASTEEL", "TCS",
+    "TECHM", "TITAN", "ULTRACEMCO", "UPL", "WIPRO",
+]
+
+# ── Nifty Next 50 (adds 50 more to reach 100) ─────────────────────────────────
+_NIFTY_NEXT_50: list[str] = [
+    "ABB", "ADANIGREEN", "ADANITRANS", "AMBUJACEM", "ATGL",
+    "AUBANK", "AUROPHARMA", "BALKRISIND", "BANDHANBNK", "BERGEPAINT",
+    "BIOCON", "BOSCHLTD", "CANBK", "CHOLAFIN", "COLPAL",
+    "CONCOR", "DABUR", "DLF", "DMART", "GODREJCP",
+    "GODREJPROP", "HAL", "HAVELLS", "HDFCAMC", "HINDPETRO",
+    "ICICIGI", "ICICIPRULI", "INDIGO", "IOC", "IRCTC",
+    "LICHSGFIN", "LTTS", "LUPIN", "MCDOWELL-N", "MOTHERSON",
+    "MUTHOOTFIN", "NAUKRI", "OBEROIRLTY", "OFSS", "PAGEIND",
+    "PETRONET", "PIDILITIND", "PNB", "RECLTD", "SAIL",
+    "SIEMENS", "SRF", "TORNTPHARM", "TRENT", "VEDL",
+]
+
+# ── Nifty Midcap 150 (major liquid constituents) ──────────────────────────────
+_NIFTY_MIDCAP: list[str] = [
+    "ACC", "AIAENG", "AJANTPHARM", "ALKEM", "ANGELONE",
+    "APOLLOTYRE", "ASHOKLEY", "ASTRAL", "ATUL", "BATAINDIA",
+    "BLUEDART", "BLUESTARCO", "BRIGADE", "CANFINHOME", "CASTROLIND",
+    "CEATLTD", "CGPOWER", "CHAMBLFERT", "CRISIL", "CROMPTON",
+    "CUMMINSIND", "CYIENT", "DALBHARAT", "DEEPAKNTR", "DELHIVERY",
+    "DIXON", "ELGIEQUIP", "EMAMILTD", "ESCORTS", "EXIDEIND",
+    "FINEORG", "FORTIS", "GAIL", "GMRAIRPORT", "GODREJINDS",
+    "GRANULES", "GRAPHITE", "GUJGASLTD", "HAPPSTMNDS", "HATSUN",
+    "HIKAL", "HINDZINC", "HUDCO", "IDFCFIRSTB", "IEX",
+    "INDHOTEL", "INDIAMART", "INDIANB", "IPCALAB", "IRB",
+    "IRFC", "ISEC", "JBCHEPHARM", "JKCEMENT", "JMFINANCIL",
+    "JSWENERGY", "JUBLFOOD", "JUBLINGREA", "JUSTDIAL", "KAJARIACER",
+    "KALPATPOWR", "KANSAINER", "KEC", "KFINTECH", "KRBL",
+    "LALPATHLAB", "LAURUSLABS", "LINDEINDIA", "LUXIND", "MARICO",
+    "MAXHEALTH", "MCX", "METROPOLIS", "MGL", "MPHASIS",
+    "MRF", "NATIONALUM", "NBCC", "NCC", "NHPC",
+    "NILKAMAL", "NLCINDIA", "NMDC", "NYKAA", "OLECTRA",
+    "PCBL", "PERSISTENT", "PFIZER", "PHOENIXLTD", "PFC",
+    "POLYCAB", "POONAWALLA", "PRESTIGE", "PVRINOX", "RADICO",
+    "RAMCOCEM", "RATNAMANI", "RAYMOND", "REDINGTON", "RELAXO",
+    "ROUTE", "RVNL", "SANOFI", "SCHAEFFLER", "SJVN",
+    "SKFINDIA", "SOBHA", "SONACOMS", "STARHEALTH", "STLTECH",
+    "SUDARSCHEM", "SUNDARMFIN", "SUPREMEIND", "SYMPHONY", "TANLA",
+    "TATACHEM", "TATACOMM", "TATAELXSI", "TATAPOWER", "TEAMLEASE",
+    "TIMKEN", "TITAGARH", "TORNTPOWER", "TTKPRESTIG", "TVSHLTD",
+    "UCOBANK", "UJJIVANSF", "UNIONBANK", "UTIAMC", "VBL",
+    "VGUARD", "VINATIORGA", "VOLTAS", "WELCORP", "WELSPUNIND",
+    "WHIRLPOOL", "ZEEL", "ZOMATO", "ZYDUSLIFE",
+]
+
+# ── Nifty Smallcap 250 (major liquid constituents) ────────────────────────────
+_NIFTY_SMALLCAP: list[str] = [
+    "AARTIIND", "AAVAS", "AFFLE", "AJAXENG", "ALKYLAMINE",
+    "ALLCARGO", "AMARAJABAT", "APARINDS", "APLLTD", "APLAPOLLO",
+    "ARVIND", "ASAHIINDIA", "BAYERCROP", "BIKAJI", "CAMPUS",
+    "CANFINHOME", "CENTRALBK", "CGPOWER", "CLEAN", "DATAPATTNS",
+    "DCMSHRIRAM", "EIDPARRY", "EPL", "EQUITASBNK", "FLUOROCHEM",
+    "GALAXYSURF", "GARFIBRES", "GICRE", "GILLETTE", "GLAXO",
+    "GPPL", "HFCL", "HONAUT", "IBREALEST", "IDBI",
+    "IIFL", "INOXWIND", "IOB", "ITI", "JKLAKSHMI",
+    "KPIGREEN", "MAHINDCIE", "NOCIL", "ORIENTELEC", "POWERINDIA",
+    "PRINCEPIPE", "PRSMJOHNSN", "RAIN", "RAJESHEXPO", "SAFARI",
+    "SAPPHIRE", "SHYAMMETL", "SOLARA", "SPANDANA", "SPARC",
+    "SUVENPHAR", "SWANENERGY", "TATVA", "THYROCARE", "VSTIND",
+    "ABCAPITAL", "ABFRL", "AEGISCHEM", "ALEMBICLTD", "ATGL",
+    "ATUL", "BALRAMCHIN", "BAYERCROP", "BIKAJI", "BOSCHLTD",
+    "CENTRALBK", "CEATLTD", "CONCOR", "CROMPTON", "CYIENT",
+    "DIVI", "DIXON", "ELGIEQUIP", "EMAMILTD", "ESCORTS",
+    "FINEORG", "FLUOROCHEM", "FORTIS", "GAIL", "GRANULES",
+    "GRAPHITE", "GUJGASLTD", "HAL", "HATSUN", "HIKAL",
+    "IDFCFIRSTB", "INDIAMART", "IPCALAB", "JBCHEPHARM", "JSWENERGY",
+    "JUBLFOOD", "KAJARIACER", "KALPATPOWR", "KEC", "KRBL",
+    "LALPATHLAB", "LAURUSLABS", "LINDEINDIA", "LUXIND", "MARICO",
+    "MAXHEALTH", "MCX", "METROPOLIS", "MGL", "MPHASIS",
+    "NATIONALUM", "NBCC", "NCC", "NHPC", "NLCINDIA",
+    "NMDC", "OLECTRA", "PCBL", "PERSISTENT", "PFC",
+    "POLYCAB", "PRESTIGE", "PVRINOX", "RADICO", "RAMCOCEM",
+    "RATNAMANI", "RAYMOND", "REDINGTON", "RELAXO", "RVNL",
+    "SCHAEFFLER", "SJVN", "SKFINDIA", "STLTECH", "SUDARSCHEM",
+    "SUNDARMFIN", "SUPREMEIND", "TANLA", "TATACHEM", "TATACOMM",
+    "TATAELXSI", "TATAPOWER", "TIMKEN", "TITAGARH", "TORNTPOWER",
+    "UCOBANK", "UNIONBANK", "VBL", "VGUARD", "VINATIORGA",
+    "WELCORP", "WELSPUNIND", "ZEEL",
+]
+
+# ── Combined universes (deduplicated, order preserved) ────────────────────────
+def _dedup(symbols: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for s in symbols:
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    return out
+
+
+NIFTY_100: list[str] = _dedup(NIFTY_50 + _NIFTY_NEXT_50)
+NIFTY_500: list[str] = _dedup(NIFTY_50 + _NIFTY_NEXT_50 + _NIFTY_MIDCAP + _NIFTY_SMALLCAP)
+
+UNIVERSE_MAP: dict[str, list[str]] = {
+    "nifty50":  NIFTY_50,
+    "nifty100": NIFTY_100,
+    "nifty500": NIFTY_500,
+}

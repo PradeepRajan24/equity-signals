@@ -1,0 +1,109 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equity-signals"
+version = "0.1.0"
+description = "Real-time ML-powered trading signal system for NSE/BSE equities"
+requires-python = ">=3.12"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+    # Database
+    "asyncpg>=0.30.0",
+    "psycopg2-binary>=2.9.10",
+    "sqlalchemy[asyncio]>=2.0.36",
+    # Redis
+    "redis>=5.2.0",
+    # Data & ML
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    "lightgbm>=4.5.0",
+    "xgboost>=2.1.0",
+    "scikit-learn>=1.5.0",
+    "joblib>=1.4.0",
+    # Validation
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    # Broker SDKs
+    "kiteconnect>=5.0.1",
+    "pyotp>=2.9.0",
+    # Async
+    "celery[redis]>=5.4.0",
+    "aiohttp>=3.11.0",
+    # Alerts
+    "python-telegram-bot>=21.0",
+    "httpx>=0.27.0",
+    # Timezone
+    "pytz>=2024.2",
+    # Data sourcing (Yahoo Finance — dev/offline use without broker credentials)
+    "yfinance>=0.2.40",
+    # Observability
+    "prometheus-client>=0.21.0",
+    "structlog>=24.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-mock>=3.14.0",
+    "responses>=0.25.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+    "mypy>=1.13.0",
+    "ipykernel>=6.29.0",
+    "notebook>=7.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=src --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+omit = [
+    # Require live broker API — tested via integration tests only
+    "src/data/kite_client.py",
+    "src/data/angel_client.py",
+    "src/data/realtime_stream.py",
+    # Require live DB — tested via integration tests only
+    "src/data/repository.py",
+    "src/data/historical_fetcher.py",
+    "src/features/store.py",
+    "src/ml/model_registry.py",
+    # Require live LightGBM training — tested via integration tests only
+    "src/ml/trainer.py",
+    # Runtime infrastructure — not unit-testable in isolation
+    "src/utils/logging_config.py",
+    "src/api/*",
+    "src/delivery/*",
+    "src/pipeline/*",
+    "src/monitoring/*",
+    "scripts/*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
